@@ -1,22 +1,20 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer,Integer> hm = new HashMap<>();
-        int prefixSum = 0;
-        int count = 0;
         hm.put(0,1);
-        for(int i =0;i < nums.length;i++){
-            prefixSum += nums[i];
-             if(hm.containsKey(prefixSum - k)){
-                count += hm.get(prefixSum - k);
+        int[] prefix = new int[nums.length];
+        int sum = 0;
+        for(int i = 0;i<nums.length;i++){
+            sum += nums[i];
+            prefix[i] = sum;
+        }
+        int count =0;
+        for(int n : prefix){
+            int required_prefix = n - k;
+            if(hm.containsKey(required_prefix)){
+                count += hm.get(required_prefix);
             }
-            
-            if(hm.containsKey(prefixSum)){
-                hm.put(prefixSum,hm.get(prefixSum)+1);
-            }
-            else{
-                hm.put(prefixSum,1);
-            }
-  
+            hm.put(n,hm.getOrDefault(n,0)+1);
         }
         return count;
     }
